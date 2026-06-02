@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Grupo Tamsac</title>
+
+    <link rel="icon" href="../iconos/hojita.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --azul:   #0d6efd;
+            --cian:   #0dcaf0;
+            --verde:  #198754;
+            --amber:  #fd7e14;
+            --rojo:   #dc3545;
+            --morado: #6f42c1;
+            --oscuro: #1a1d23;
+            --gris-bg:#f4f7fb;
+        }
+
+        body { font-family: 'Lato', sans-serif; background: var(--gris-bg); color: #333; }
+        h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; }
+
+        /* ── NAVBAR ── */
+        .navbar { background: var(--oscuro) !important; }
+        .navbar-nav .nav-link { color: rgba(255,255,255,.75) !important; font-weight: 600; transition: color .2s; }
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active { color: var(--cian) !important; }
+        #carritoBtn { position: relative; }
+        #cartBadge {
+            position: absolute;
+            top: -6px; right: -8px;
+            background: #dc3545;
+            color: #fff;
+            font-size: .65rem;
+            font-weight: 800;
+            border-radius: 50%;
+            width: 18px; height: 18px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── HERO ── */
+        .hero-productos {
+            background: linear-gradient(135deg, #0a4dbf 0%, #0d6efd 60%, #0dcaf0 100%);
+            padding: 70px 0 55px;
+        }
+        .hero-productos h1 { font-size: 2.4rem; font-weight: 800; color: #fff; }
+        .hero-productos p  { color: rgba(255,255,255,.85); }
+
+        /* ── BARRA DE FILTROS ── */
+        .filter-bar {
+            background: #fff;
+            border-bottom: 1px solid #e9ecef;
+            padding: 14px 0;
+            position: sticky;
+            top: 56px;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+        }
+        .filter-btn {
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            padding: .38rem 1.1rem;
+            font-size: .85rem;
+            font-weight: 700;
+            background: #fff;
+            color: #555;
+            cursor: pointer;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+        .filter-btn:hover  { border-color: var(--azul); color: var(--azul); }
+        .filter-btn.active { background: var(--azul); color: #fff; border-color: var(--azul); }
+
+        .search-input {
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            padding: .38rem 1.1rem .38rem 2.5rem;
+            font-size: .88rem;
+            outline: none;
+            width: 220px;
+            transition: border-color .2s;
+        }
+        .search-input:focus { border-color: var(--azul); }
+        .search-wrap { position: relative; }
+        .search-wrap i {
+            position: absolute;
+            left: .9rem; top: 50%;
+            transform: translateY(-50%);
+            color: #aaa; font-size: .9rem;
+        }
+
+        /* ── CATEGORY LABELS ── */
+        .category-header {
+            font-family: 'Nunito', sans-serif;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: .3rem .9rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+        }
+        .cat-suplementos  { background:#e8f4ff; color:#0d6efd; }
+        .cat-farmacos     { background:#e8f7ef; color:#198754; }
+        .cat-cronicos     { background:#fff3e0; color:#fd7e14; }
+        .cat-dermatologia { background:#f3e8ff; color:#6f42c1; }
+        .cat-pediatria    { background:#fce8e8; color:#dc3545; }
+        .cat-respiratorio { background:#e0f7fa; color:#0dcaf0; }
+
+        /* ── PRODUCT CARD ── */
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            border: none;
+            overflow: hidden;
+            transition: transform .25s, box-shadow .25s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,.1) !important;
+        }
+        .product-img-wrap {
+            position: relative;
+            height: 175px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+        .product-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform .35s;
+        }
+        .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+
+        /* Placeholder icon when no image */
+        .product-img-placeholder {
+            width: 100%; height: 175px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #f0f4ff, #e8f7ef);
+        }
+
+        .product-badge-cat {
+            position: absolute;
+            top: 10px; left: 10px;
+            font-size: .7rem; font-weight: 700;
+            padding: .25rem .7rem;
+            border-radius: 50px;
+        }
+        .product-stock {
+            position: absolute;
+            top: 10px; right: 10px;
+            font-size: .68rem; font-weight: 700;
+            padding: .2rem .6rem;
+            border-radius: 50px;
+            background: rgba(25,135,84,.15);
+            color: #198754;
+        }
+        .product-body {
+            padding: 1.1rem 1.2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-body h6 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: .97rem;
+            color: #1a1d23;
+            margin-bottom: .3rem;
+        }
+        .product-desc {
+            font-size: .82rem;
+            color: #6c757d;
+            line-height: 1.5;
+            flex: 1;
+        }
+        .product-price {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--azul);
+        }
+        .product-price span { font-size: .75rem; font-weight: 600; color: #888; }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+        }
+        .qty-control button {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            border: 2px solid #e2e8f0;
+            background: #fff;
+            font-size: .9rem;
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all .15s;
+            line-height: 1;
+            color: #555;
+        }
+        .qty-control button:hover { border-color: var(--azul); color: var(--azul); }
+        .qty-val {
+            font-weight: 700;
+            font-size: .9rem;
+            min-width: 22px;
+            text-align: center;
+        }
+        .btn-agregar {
+            font-size: .82rem;
+            font-weight: 700;
+            border-radius: 50px;
+            padding: .38rem 1rem;
+            transition: all .2s;
+        }
+        .btn-agregar.added {
+            background: var(--verde) !important;
+            border-color: var(--verde) !important;
+            color: #fff !important;
+        }
+
+        /* ── NO RESULTS ── */
+        #noResults { display: none; }
+
+        /* ── CARRITO OFFCANVAS ── */
+        .offcanvas-header { background: var(--oscuro); color: #fff; }
+        .offcanvas-header .btn-close { filter: invert(1); }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+            padding: .85rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .cart-item-icon {
+            width: 46px; height: 46px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            background: #f0f4ff;
+        }
+        .cart-item-name {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: .9rem;
+            color: #1a1d23;
+            flex: 1;
+        }
+        .cart-item-sub { font-size: .78rem; color: #888; }
+        .cart-item-price { font-weight: 800; color: var(--azul); font-size: .95rem; }
+        .cart-remove { border: none; background: none; color: #aaa; cursor: pointer; font-size: 1rem; transition: color .2s; }
+        .cart-remove:hover { color: #dc3545; }
+
+        .cart-footer {
+            background: #f8f9ff;
+            border-top: 2px solid #e9ecef;
+            padding: 1.2rem;
+        }
+        .cart-total-label { font-size: .85rem; color: #888; }
+        .cart-total-val {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--azul);
+        }
+        #cartEmpty { text-align: center; padding: 3rem 1rem; color: #aaa; }
+        #cartEmpty i { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+        /* ── TOAST ── */
+        .toast-container { z-index: 2000; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 576px) {
+            .hero-productos h1 { font-size: 1.7rem; }
+            .filter-bar .d-flex { flex-wrap: wrap; gap: .4rem !important; }
+            .search-input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-white" href="../index.html">
+            <img src="../iconos/tamsac_logo.png" alt="Grupo Tamsac" style="height:32px;width:32px;object-fit:contain;border-radius:50%;margin-right:8px;"> Grupo Tamsac
+        </a>
+        <div class="d-flex align-items-center gap-3 ms-auto">
+            <!-- Botón carrito -->
+            <button id="carritoBtn" class="btn btn-outline-info btn-sm rounded-pill px-3 position-relative"
+                    data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                <i class="bi bi-cart3 me-1"></i> Carrito
+                <span id="cartBadge">0</span>
+            </button>
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#">Productos</a></li>
+                <li class="nav-item"><a class="nav-link" href="pedidos.html">Pedidos</a></li>
+                <li class="nav-item"><a class="nav-link" href="nosotros.html">Sobre Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="contacto.html">Contáctanos</a></li>
+                <li class="nav-item ms-lg-2 nav-login-link">
+                    <a class="btn btn-outline-info btn-sm px-3 rounded-pill" href="registro.html">
+                        <i class="bi bi-person-circle me-1"></i> Iniciar Sesión
+                    </a>
+                </li>
+                <li class="nav-item ms-lg-2 nav-user-menu" style="display:none">
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle text-info fw-bold" href="#" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-check-fill me-1"></i><span class="nav-user-name"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end bg-dark border-secondary">
+                            <li><a class="dropdown-item text-light" href="../index.html"><i class="bi bi-house me-2"></i>Inicio</a></li>
+                            <li><hr class="dropdown-divider border-secondary"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="logoutUser()"><i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero-productos">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="badge bg-white bg-opacity-25 text-white mb-3 px-3 py-2 rounded-pill fw-bold" style="letter-spacing:1.5px;font-size:.72rem;">
+                    <i class="bi bi-grid me-1"></i> CATÁLOGO FARMACÉUTICO
+                </span>
+                <h1>Nuestros Productos</h1>
+                <p class="mb-0" style="max-width:520px;">
+                    Explora nuestro catálogo con más de 30 productos certificados. Selecciona los que necesitas,
+                    ajusta la cantidad y agrégalos a tu carrito para coordinar tu pedido mayorista.
+                </p>
+            </div>
+            <div class="col-lg-5 text-end d-none d-lg-block">
+                <i class="bi bi-prescription2 text-white opacity-15" style="font-size:9rem;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ FILTROS ══════════ -->
+<div class="filter-bar">
+    <div class="container">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <!-- Buscador -->
+            <div class="search-wrap me-2">
+                <i class="bi bi-search"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Buscar producto...">
+            </div>
+            <!-- Filtros categoría -->
+            <button class="filter-btn active" data-filter="all">
+                <i class="bi bi-grid me-1"></i> Todos
+            </button>
+            <button class="filter-btn" data-filter="suplementos">
+                <i class="bi bi-heart-pulse me-1"></i> Suplementos
+            </button>
+            <button class="filter-btn" data-filter="farmacos">
+                <i class="bi bi-capsule-pill me-1"></i> Fármacos
+            </button>
+            <button class="filter-btn" data-filter="cronicos">
+                <i class="bi bi-activity me-1"></i> Crónicos
+            </button>
+            <button class="filter-btn" data-filter="dermatologia">
+                <i class="bi bi-bandaid me-1"></i> Dermatología
+            </button>
+            <button class="filter-btn" data-filter="pediatria">
+                <i class="bi bi-emoji-smile me-1"></i> Pediatría
+            </button>
+            <button class="filter-btn" data-filter="respiratorio">
+                <i class="bi bi-lungs me-1"></i> Respiratorio
+            </button>
+            <!-- Ordenar -->
+            <div class="ms-auto">
+                <select class="filter-btn" id="sortSelect" style="border-radius:50px;padding:.38rem 1rem;">
+                    <option value="name">Nombre A-Z</option>
+                    <option value="price-asc">Precio: menor a mayor</option>
+                    <option value="price-desc">Precio: mayor a menor</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ CATÁLOGO ══════════ -->
+<main class="container py-5">
+
+    <!-- Contador -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <p class="mb-0 text-muted" style="font-size:.88rem;">
+            Mostrando <strong id="countVisible">0</strong> productos
+        </p>
+    </div>
+
+    <!-- Grid productos -->
+    <div class="row g-4" id="productGrid"></div>
+
+    <!-- Sin resultados -->
+    <div id="noResults" class="text-center py-5">
+        <i class="bi bi-search text-muted" style="font-size:3rem;"></i>
+        <h5 class="mt-3 text-muted">Sin resultados</h5>
+        <p class="text-muted">Prueba con otro término o categoría.</p>
+    </div>
+
+</main>
+
+<!-- ══════════ CARRITO OFFCANVAS ══════════ -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" style="width:380px;max-width:100%;">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title fw-bold">
+            <i class="bi bi-cart3 me-2 text-info"></i> Tu Carrito
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body p-0 d-flex flex-column">
+        <!-- Vacío -->
+        <div id="cartEmpty">
+            <i class="bi bi-cart-x"></i>
+            <p class="fw-bold mb-1">Tu carrito está vacío</p>
+            <p class="small">Agrega productos desde el catálogo.</p>
+        </div>
+
+        <!-- Lista items -->
+        <div id="cartList" class="flex-grow-1 overflow-auto px-3 py-2"></div>
+
+        <!-- Footer carrito -->
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <div class="cart-total-label">Total estimado</div>
+                    <div class="cart-total-val">S/ <span id="cartTotal">0.00</span></div>
+                </div>
+                <button class="btn btn-outline-danger btn-sm rounded-pill" id="clearCartBtn">
+                    <i class="bi bi-trash me-1"></i> Vaciar
+                </button>
+            </div>
+            <a href="pedidos.html" class="btn btn-primary w-100 fw-bold rounded-pill py-2">
+                <i class="bi bi-send-check me-2"></i> Procesar Pedido
+            </a>
+            <p class="text-center text-muted mt-2 mb-0" style="font-size:.75rem;">
+                Un gestor de cuentas confirmará tu orden mayorista.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ TOAST ══════════ -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="addToast" class="toast align-items-center text-white bg-success border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body fw-bold">
+                <i class="bi bi-check-circle me-2"></i><span id="toastMsg">Producto añadido</span>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="bg-dark text-secondary text-center py-4 border-top border-secondary mt-5">
+    <div class="container">
+        <p class="mb-1"><img src="../iconos/tamsac_logo.png" alt="Grupo Tamsac" style="height:20px;width:20px;object-fit:contain;border-radius:50%;margin-right:4px;"> <strong class="text-white">Grupo Tamsac</strong></p>
+        <p class="mb-0 small">&copy; 2026 Grupo Tamsac S.A. — Distribución corporativa exclusiva.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>requireLogin();</script>
+    <script src="../js/chatbot.js"></script>
+<script>
+// ══════════════════════════════════════════════
+//  DATOS DE PRODUCTOS
+// ══════════════════════════════════════════════
+const PRODUCTS = [
+    // SUPLEMENTOS
+    {
+        id: 1, name: "Complejo Vitamínico B-Total",
+        category: "suplementos",
+        catLabel: "Suplementos", catClass: "cat-suplementos",
+        icon: "", img: "../imagen/imagen1.jpg",
+        desc: "Complejo de vitaminas B1, B6 y B12 para el soporte del sistema nervioso y metabolismo energético. Presentación en cápsulas de 100 unidades.",
+        price: 38.50, stock: "En stock", unit: "caja x 100 cáps"
+    },
+    {
+        id: 2, name: "Vitamina C 1000 mg + Zinc",
+        category: "suplementos",
+        catLabel: "Suplementos", catClass: "cat-suplementos",
+        icon: "", img: "../imagen/imagen29.jpg",
+        desc: "Fórmula de alta potencia para reforzar el sistema inmunológico. Ideal para temporadas de alta demanda gripal. Tabletas efervescentes.",
+        price: 42.00, stock: "En stock", unit: "caja x 30 tabs"
+    },
+    {
+        id: 3, name: "Omega-3 Ultra Concentrado",
+        category: "suplementos",
+        catLabel: "Suplementos", catClass: "cat-suplementos",
+        icon: "", img: "../imagen/imagen24.png",
+        desc: "Ácidos grasos EPA y DHA de origen marino para salud cardiovascular y cerebral. Cápsulas blandas de fácil absorción.",
+        price: 55.00, stock: "En stock", unit: "caja x 60 cáps"
+    },
+    {
+        id: 4, name: "Magnesio Quelado 400 mg",
+        category: "suplementos",
+        catLabel: "Suplementos", catClass: "cat-suplementos",
+        icon: "", img: "../imagen/imagen21.jpg",
+        desc: "Magnesio en forma quelada de alta biodisponibilidad para relajación muscular, calidad del sueño y función nerviosa.",
+        price: 29.90, stock: "En stock", unit: "frasco x 90 tabs"
+    },
+    {
+        id: 5, name: "Vitamina D3 + K2 5000 UI",
+        category: "suplementos",
+        catLabel: "Suplementos", catClass: "cat-suplementos",
+        icon: "", img: "../imagen/imagen30.jpg",
+        desc: "Sinergia vitamínica para la salud ósea y absorción de calcio. Recomendado para adultos mayores y personas con baja exposición solar.",
+        price: 47.50, stock: "Últimas unidades", unit: "frasco x 60 cáps"
+    },
+
+    // FÁRMACOS
+    {
+        id: 6, name: "Amoxicilina 500 mg",
+        category: "farmacos",
+        catLabel: "Fármacos", catClass: "cat-farmacos",
+        icon: "", img: "../imagen/imagen2.jpg",
+        desc: "Antibiótico de amplio espectro indicado para infecciones respiratorias, urinarias y dérmicas. Cápsulas certificadas BPA, control de lote garantizado.",
+        price: 18.00, stock: "En stock", unit: "caja x 21 cáps"
+    },
+    {
+        id: 7, name: "Ibuprofeno 400 mg",
+        category: "farmacos",
+        catLabel: "Fármacos", catClass: "cat-farmacos",
+        icon: "", img: "../imagen/imagen17.jpg",
+        desc: "Antiinflamatorio no esteroideo (AINE) para el alivio del dolor leve a moderado, fiebre y procesos inflamatorios agudos.",
+        price: 12.50, stock: "En stock", unit: "caja x 30 tabs"
+    },
+    {
+        id: 8, name: "Paracetamol 1g",
+        category: "farmacos",
+        catLabel: "Fármacos", catClass: "cat-farmacos",
+        icon: "", img: "../imagen/imagen25.jpg",
+        desc: "Analgésico y antipirético de primera línea. Alta seguridad y tolerabilidad. Disponible para uso hospitalario y clínico.",
+        price: 9.80, stock: "En stock", unit: "caja x 20 tabs"
+    },
+    {
+        id: 9, name: "Loratadina 10 mg",
+        category: "farmacos",
+        catLabel: "Fármacos", catClass: "cat-farmacos",
+        icon: "", img: "../imagen/imagen19.jpg",
+        desc: "Antihistamínico de segunda generación para el tratamiento de rinitis alérgica, urticaria y procesos alérgicos. No causa somnolencia.",
+        price: 14.20, stock: "En stock", unit: "caja x 30 tabs"
+    },
+    {
+        id: 10, name: "Azitromicina 500 mg",
+        category: "farmacos",
+        catLabel: "Fármacos", catClass: "cat-farmacos",
+        icon: "", img: "../imagen/imagen9.jpg",
+        desc: "Macrólido de amplio espectro para infecciones respiratorias, ORL y de transmisión sexual. Dosis única diaria, 3 días de tratamiento.",
+        price: 24.00, stock: "En stock", unit: "caja x 3 cáps"
+    },
+
+    // CRÓNICOS
+    {
+        id: 11, name: "Metformina 850 mg",
+        category: "cronicos",
+        catLabel: "Crónicos", catClass: "cat-cronicos",
+        icon: "", img: "../imagen/imagen22.jpg",
+        desc: "Hipoglucemiante oral de primera elección para diabetes mellitus tipo 2. Mejora la sensibilidad a la insulina. Control de glucosa sostenido.",
+        price: 22.00, stock: "En stock", unit: "caja x 30 tabs"
+    },
+    {
+        id: 12, name: "Losartán 50 mg",
+        category: "cronicos",
+        catLabel: "Crónicos", catClass: "cat-cronicos",
+        icon: "", img: "../imagen/imagen20.png",
+        desc: "Antagonista de los receptores de angiotensina II para el tratamiento de hipertensión arterial y nefropatía diabética.",
+        price: 19.50, stock: "En stock", unit: "caja x 30 tabs"
+    },
+    {
+        id: 13, name: "Atorvastatina 20 mg",
+        category: "cronicos",
+        catLabel: "Crónicos", catClass: "cat-cronicos",
+        icon: "", img: "../imagen/imagen8.jpg",
+        desc: "Estatina de alta potencia para el control de colesterol LDL y triglicéridos. Prevención primaria y secundaria de eventos cardiovasculares.",
+        price: 31.00, stock: "En stock", unit: "caja x 30 tabs"
+    },
+    {
+        id: 14, name: "Glibenclamida 5 mg",
+        category: "cronicos",
+        catLabel: "Crónicos", catClass: "cat-cronicos",
+        icon: "", img: "../imagen/imagen14.jpg",
+        desc: "Sulfonilurea para el control glucémico en DM2 cuando la metformina no es suficiente. Estimula la secreción de insulina pancreática.",
+        price: 16.80, stock: "Últimas unidades", unit: "caja x 30 tabs"
+    },
+    {
+        id: 15, name: "Enalapril 10 mg",
+        category: "cronicos",
+        catLabel: "Crónicos", catClass: "cat-cronicos",
+        icon: "", img: "../imagen/imagen13.jpg",
+        desc: "IECA de referencia para hipertensión, insuficiencia cardíaca y nefroprotección. Disponible en blíster de larga vida útil.",
+        price: 14.00, stock: "En stock", unit: "caja x 30 tabs"
+    },
+
+    // DERMATOLOGÍA
+    {
+        id: 16, name: "Hidrocortisona Crema 1%",
+        category: "dermatologia",
+        catLabel: "Dermatología", catClass: "cat-dermatologia",
+        icon: "", img: "../imagen/imagen15.png",
+        desc: "Corticosteroide tópico de baja potencia para eccema, dermatitis de contacto y picaduras leves. Aplicación local con baja absorción sistémica.",
+        price: 17.50, stock: "En stock", unit: "tubo x 30 g"
+    },
+    {
+        id: 17, name: "Clotrimazol Crema 1%",
+        category: "dermatologia",
+        catLabel: "Dermatología", catClass: "cat-dermatologia",
+        icon: "", img: "../imagen/imagen11.png",
+        desc: "Antifúngico de amplio espectro para candidiasis cutánea, tiña del pie, tiña corporal y dermatofitosis. Aplicación dos veces al día.",
+        price: 13.90, stock: "En stock", unit: "tubo x 20 g"
+    },
+    {
+        id: 18, name: "Tretinoína 0.025% Gel",
+        category: "dermatologia",
+        catLabel: "Dermatología", catClass: "cat-dermatologia",
+        icon: "", img: "../imagen/imagen28.jpg",
+        desc: "Retinoide tópico para el tratamiento del acné vulgar moderado y renovación celular. Uso nocturno con protección solar diurna obligatoria.",
+        price: 36.00, stock: "En stock", unit: "tubo x 30 g"
+    },
+    {
+        id: 19, name: "Aciclovir Crema 5%",
+        category: "dermatologia",
+        catLabel: "Dermatología", catClass: "cat-dermatologia",
+        icon: "", img: "../imagen/imagen6.jpg",
+        desc: "Antiviral tópico para el tratamiento del herpes labial y herpes simple cutáneo. Reduce la duración del brote cuando se aplica a tiempo.",
+        price: 20.00, stock: "En stock", unit: "tubo x 10 g"
+    },
+
+    // PEDIATRÍA
+    {
+        id: 20, name: "Amoxicilina Suspensión 250mg/5ml",
+        category: "pediatria",
+        catLabel: "Pediatría", catClass: "cat-pediatria",
+        icon: "", img: "../imagen/imagen7.jpg",
+        desc: "Antibiótico pediátrico en suspensión oral de sabor agradable para facilitar la adherencia al tratamiento en niños. Frasco con dosificador.",
+        price: 15.00, stock: "En stock", unit: "frasco x 100 ml"
+    },
+    {
+        id: 21, name: "Paracetamol Jarabe 120mg/5ml",
+        category: "pediatria",
+        catLabel: "Pediatría", catClass: "cat-pediatria",
+        icon: "", img: "../imagen/imagen26.jpg",
+        desc: "Antipirético y analgésico pediátrico en jarabe de fresa. Fórmula sin azúcar, apta para niños desde 3 meses. Incluye jeringa dosificadora.",
+        price: 11.00, stock: "En stock", unit: "frasco x 60 ml"
+    },
+    {
+        id: 22, name: "Hierro Pediátrico Gotas",
+        category: "pediatria",
+        catLabel: "Pediatría", catClass: "cat-pediatria",
+        icon: "", img: "../imagen/imagen16.jpg",
+        desc: "Suplemento de hierro en gotas para el tratamiento de anemia ferropénica infantil. Con vitamina C para mejorar la absorción.",
+        price: 23.50, stock: "En stock", unit: "frasco x 30 ml"
+    },
+    {
+        id: 23, name: "Ibuprofeno Suspensión 100mg/5ml",
+        category: "pediatria",
+        catLabel: "Pediatría", catClass: "cat-pediatria",
+        icon: "", img: "../imagen/imagen18.jpg",
+        desc: "AINE pediátrico para fiebre, dolor dental, dolor de oído y procesos inflamatorios. Sabor naranja. Desde 6 meses de edad.",
+        price: 13.80, stock: "Últimas unidades", unit: "frasco x 120 ml"
+    },
+
+    // RESPIRATORIO
+    {
+        id: 24, name: "Salbutamol Inhalador 100mcg",
+        category: "respiratorio",
+        catLabel: "Respiratorio", catClass: "cat-respiratorio",
+        icon: "", img: "../imagen/imagen27.jpg",
+        desc: "Broncodilatador de acción rápida para el alivio inmediato del broncoespasmo en asma y EPOC. 200 dosis por inhalador presurizado.",
+        price: 28.00, stock: "En stock", unit: "inhalador x 200 dosis"
+    },
+    {
+        id: 25, name: "Budesonida Inhalador 200mcg",
+        category: "respiratorio",
+        catLabel: "Respiratorio", catClass: "cat-respiratorio",
+        icon: "", img: "../imagen/imagen10.jpg",
+        desc: "Corticosteroide inhalado de mantenimiento para el control del asma persistente. Reduce la inflamación de las vías respiratorias a largo plazo.",
+        price: 52.00, stock: "En stock", unit: "inhalador x 100 dosis"
+    },
+    {
+        id: 26, name: "Acetilcisteína 600 mg Efervescente",
+        category: "respiratorio",
+        catLabel: "Respiratorio", catClass: "cat-respiratorio",
+        icon: "", img:"../imagen/imagen5.jpg",
+        desc: "Mucolítico potente para fluidificar y facilitar la expectoración de secreciones bronquiales densas. Sabor naranja, dissolución rápida.",
+        price: 21.00, stock: "En stock", unit: "caja x 20 sobs"
+    },
+    {
+        id: 27, name: "Montelukast 10 mg",
+        category: "respiratorio",
+        catLabel: "Respiratorio", catClass: "cat-respiratorio",
+        icon: "", img: "../imagen/imagen23.jpg",
+        desc: "Antagonista de leucotrienos para el tratamiento preventivo del asma y rinitis alérgica estacional en adultos. Tableta masticable.",
+        price: 34.00, stock: "Últimas unidades", unit: "caja x 30 tabs"
+    },
+    {
+        id: 28, name: "Dextrometorfano 15mg/5ml Jarabe",
+        category: "respiratorio",
+        catLabel: "Respiratorio", catClass: "cat-respiratorio",
+        icon: "", img: "../imagen/imagen12.jpg",
+        desc: "Antitusígeno de acción central para el control de la tos seca irritativa. Sin acción sobre la secreción bronquial. De venta controlada.",
+        price: 19.00, stock: "En stock", unit: "frasco x 120 ml"
+    }
+];
+
+// ══════════════════════════════════════════════
+//  ESTADO DEL CARRITO
+// ══════════════════════════════════════════════
+let cart = {}; // { id: { product, qty } }
+
+// ══════════════════════════════════════════════
+//  RENDER PRODUCTOS
+// ══════════════════════════════════════════════
+function getCatBadgeClass(cat) {
+    const map = {
+        suplementos:  'bg-primary',
+        farmacos:     'bg-success',
+        cronicos:     'bg-warning text-dark',
+        dermatologia: 'bg-purple text-white',
+        pediatria:    'bg-danger',
+        respiratorio: 'bg-info text-dark'
+    };
+    return map[cat] || 'bg-secondary';
+}
+
+function renderProducts(list) {
+    const grid = document.getElementById('productGrid');
+    const noRes = document.getElementById('noResults');
+    const count = document.getElementById('countVisible');
+
+    grid.innerHTML = '';
+
+    if (list.length === 0) {
+        noRes.style.display = 'block';
+        count.textContent = '0';
+        return;
+    }
+
+    noRes.style.display = 'none';
+    count.textContent = list.length;
+
+    list.forEach(p => {
+        const inCart = cart[p.id];
+        const qty = inCart ? inCart.qty : 1;
+
+        const imgHTML = p.img
+            ? `<img src="${p.img}" alt="${p.name}" loading="lazy">`
+            : `<div class="product-img-placeholder"><span>${p.icon}</span></div>`;
+
+        const stockColor = p.stock === 'En stock' ? 'text-success' : 'text-warning';
+
+        const col = document.createElement('div');
+        col.className = 'col-sm-6 col-md-4 col-lg-3';
+        col.dataset.category = p.category;
+        col.dataset.name = p.name.toLowerCase();
+        col.dataset.price = p.price;
+        col.innerHTML = `
+            <div class="product-card shadow-sm">
+                <div class="product-img-wrap">
+                    ${imgHTML}
+                    <span class="product-badge-cat badge ${getCatBadgeClass(p.category)}">${p.catLabel}</span>
+                    <span class="product-stock"><i class="bi bi-circle-fill ${stockColor}" style="font-size:.45rem;vertical-align:middle;"></i> ${p.stock}</span>
+                </div>
+                <div class="product-body">
+                    <h6>${p.name}</h6>
+                    <p class="product-desc mb-3">${p.desc}</p>
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="product-price">S/ ${p.price.toFixed(2)} <span>/ ${p.unit}</span></div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mt-auto">
+                        <div class="qty-control">
+                            <button onclick="changeQty(${p.id}, -1)" title="Disminuir">−</button>
+                            <span class="qty-val" id="qty-${p.id}">${qty}</span>
+                            <button onclick="changeQty(${p.id}, 1)" title="Aumentar">+</button>
+                        </div>
+                        <button class="btn btn-primary btn-sm btn-agregar flex-grow-1 ${inCart ? 'added' : ''}"
+                                id="btn-add-${p.id}"
+                                onclick="addToCart(${p.id})">
+                            <i class="bi ${inCart ? 'bi-check-lg' : 'bi-cart-plus'} me-1"></i>
+                            ${inCart ? 'En carrito' : 'Agregar'}
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+        grid.appendChild(col);
+    });
+}
+
+// ══════════════════════════════════════════════
+//  FILTRO + BÚSQUEDA + ORDEN
+// ══════════════════════════════════════════════
+let activeFilter = 'all';
+
+function getFiltered() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const sort = document.getElementById('sortSelect').value;
+
+    let list = PRODUCTS.filter(p => {
+        const matchCat = activeFilter === 'all' || p.category === activeFilter;
+        const matchQ   = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+    });
+
+    if (sort === 'name')        list.sort((a,b) => a.name.localeCompare(b.name));
+    if (sort === 'price-asc')   list.sort((a,b) => a.price - b.price);
+    if (sort === 'price-desc')  list.sort((a,b) => b.price - a.price);
+
+    return list;
+}
+
+// Botones de filtro
+document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderProducts(getFiltered());
+    });
+});
+
+document.getElementById('searchInput').addEventListener('input', () => renderProducts(getFiltered()));
+document.getElementById('sortSelect').addEventListener('change', () => renderProducts(getFiltered()));
+
+// ══════════════════════════════════════════════
+//  CONTROL DE CANTIDAD
+// ══════════════════════════════════════════════
+function changeQty(id, delta) {
+    const el = document.getElementById(`qty-${id}`);
+    if (!el) return;
+    let val = parseInt(el.textContent) + delta;
+    if (val < 1) val = 1;
+    if (val > 999) val = 999;
+    el.textContent = val;
+    // Si ya está en el carrito, actualizar directamente
+    if (cart[id]) {
+        cart[id].qty = val;
+        updateCartUI();
+    }
+}
+
+// ══════════════════════════════════════════════
+//  CARRITO
+// ══════════════════════════════════════════════
+function addToCart(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    const qtyEl = document.getElementById(`qty-${id}`);
+    const qty = qtyEl ? parseInt(qtyEl.textContent) : 1;
+
+    if (cart[id]) {
+        cart[id].qty += qty;
+    } else {
+        cart[id] = { product: p, qty };
+    }
+
+    // Actualizar botón
+    const btn = document.getElementById(`btn-add-${id}`);
+    if (btn) {
+        btn.classList.add('added');
+        btn.innerHTML = '<i class="bi bi-check-lg me-1"></i> En carrito';
+    }
+
+    updateCartUI();
+    showToast(`"${p.name}" añadido al carrito`);
+}
+
+function removeFromCart(id) {
+    delete cart[id];
+    // Restaurar botón si está visible
+    const btn = document.getElementById(`btn-add-${id}`);
+    if (btn) {
+        btn.classList.remove('added');
+        btn.innerHTML = '<i class="bi bi-cart-plus me-1"></i> Agregar';
+    }
+    updateCartUI();
+}
+
+document.getElementById('clearCartBtn').addEventListener('click', () => {
+    cart = {};
+    updateCartUI();
+    renderProducts(getFiltered()); // re-render para resetear botones
+});
+
+function saveCart() {
+    localStorage.setItem('farmaCart', JSON.stringify(
+        Object.values(cart).map(({product: p, qty}) => ({
+            id: p.id, name: p.name, icon: p.icon,
+            price: p.price, unit: p.unit, qty
+        }))
+    ));
+}
+
+function updateCartUI() {
+    const items = Object.values(cart);
+    const total = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+    const count = items.reduce((s, i) => s + i.qty, 0);
+
+    // Badge navbar
+    const badge = document.getElementById('cartBadge');
+    if (count > 0) {
+        badge.style.display = 'flex';
+        badge.textContent = count > 99 ? '99+' : count;
+    } else {
+        badge.style.display = 'none';
+    }
+
+    // Offcanvas
+    const listEl   = document.getElementById('cartList');
+    const emptyEl  = document.getElementById('cartEmpty');
+    const footerEl = document.getElementById('cartFooter');
+    const totalEl  = document.getElementById('cartTotal');
+
+    if (items.length === 0) {
+        emptyEl.style.display = 'block';
+        listEl.innerHTML = '';
+        footerEl.style.display = 'none';
+    } else {
+        emptyEl.style.display = 'none';
+        footerEl.style.display = 'block';
+        totalEl.textContent = total.toFixed(2);
+
+        listEl.innerHTML = items.map(({product:p, qty}) => `
+            <div class="cart-item">
+                <div class="cart-item-icon">${p.icon}</div>
+                <div class="flex-grow-1">
+                    <div class="cart-item-name">${p.name}</div>
+                    <div class="cart-item-sub">${qty} × S/ ${p.price.toFixed(2)}</div>
+                </div>
+                <div class="cart-item-price">S/ ${(p.price * qty).toFixed(2)}</div>
+                <button class="cart-remove ms-2" onclick="removeFromCart(${p.id})" title="Quitar">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+    saveCart();
+}
+
+// ══════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════
+function showToast(msg) {
+    document.getElementById('toastMsg').textContent = msg;
+    const toast = new bootstrap.Toast(document.getElementById('addToast'), { delay: 2200 });
+    toast.show();
+}
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+// Restaurar carrito guardado
+(function restoreCart() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('farmaCart') || '[]');
+        saved.forEach(item => {
+            const p = PRODUCTS.find(x => x.id === item.id);
+            if (p) cart[p.id] = { product: p, qty: item.qty };
+        });
+    } catch(e) {}
+})();
+renderProducts(getFiltered());
+updateCartUI();
+</script>
+</body>
+</html>

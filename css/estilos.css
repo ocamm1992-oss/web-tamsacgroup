@@ -1,0 +1,194 @@
+/* ==========================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+   ========================================== */
+:root {
+    --color-primario: #0d6efd;    /* Azul médico */
+    --color-secundario: #0dcaf0;  /* Cian/Info institucional */
+    --color-oscuro: #212529;      /* Gris oscuro premium */
+    --color-claro: #f8fcfb;       /* Fondo médico suave */
+    --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: #f4f7f6 !important;
+    color: #495057;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================
+   2. MENÚ DE NAVEGACIÓN (NAVBAR)
+   ========================================== */
+/* ==========================================
+   ELIMINAR RECUADRO Y SOMBREADO CELESTE DEL MENÚ
+   ========================================== */
+
+/* 1. Quitamos el fondo sólido, los bordes toscos y el color azul/celeste */
+.navbar-nav .btn-info,
+.navbar-nav .btn-outline-info,
+.navbar-nav .nav-link {
+    background: none !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* 2. Dejamos que se comporte como un enlace normal de color gris claro */
+.navbar-nav .nav-link,
+.navbar-nav .btn-sm {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-weight: 500 !important;
+    transition: color 0.2s ease-in-out !important;
+}
+
+/* 3. Definimos un comportamiento elegante al pasar el cursor (Hover) */
+.navbar-nav .nav-link:hover,
+.navbar-nav .btn-sm:hover {
+    color: #0dcaf0 !important; /* Solo cambia el color del texto a cian, sin fondos */
+}
+
+/* 4. Estado activo (cuando estás parado en esa página) */
+.navbar-nav .nav-link.active {
+    color: #0dcaf0 !important;
+    font-weight: 600 !important;
+}
+
+/* 5. Eliminar la línea o recuadro azul de enfoque que pone el navegador al hacer clic */
+.navbar-nav a:focus,
+.navbar-nav button:focus,
+.navbar-nav .btn:focus {
+    box-shadow: none !important;
+    outline: none !important;
+}
+/* ==========================================
+   3. CARRUSEL PREMIUM
+   ========================================== */
+.carousel {
+    border-bottom: 4px solid var(--color-primario);
+}
+
+.carousel-item {
+    position: relative;
+}
+
+/* Capa oscura superpuesta para que se lea bien el texto */
+.carousel-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(33, 37, 41, 0.3), rgba(21, 23, 26, 0.75));
+    z-index: 1;
+}
+
+.carousel-item img {
+    z-index: 0;
+}
+
+.carousel-caption {
+    z-index: 2;
+    bottom: 15% !important;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 2rem !important;
+    border-left: 4px solid var(--color-secundario);
+    backdrop-filter: blur(4px); /* Efecto vidrio esmerilado detrás del texto */
+}
+
+.carousel-caption h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.8rem;
+}
+
+/* Redondear botones de control */
+.carousel-control-prev, .carousel-control-next {
+    width: 6%;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.carousel-control-prev:hover, .carousel-control-next:hover {
+    opacity: 1;
+}
+
+/* ==========================================
+   ELEMENTOS INTERACTIVOS PARA LA PÁGINA DE PEDIDOS
+   ========================================== */
+.btn-selection {
+    background-color: #ffffff;
+    border: 2px solid #e2e8f0 !important;
+}
+
+.btn-selection:hover {
+    border-color: #0d6efd !important;
+    background-color: #f8fafc;
+    transform: scale(1.02);
+}
+
+/* Simula la categoría seleccionada por defecto */
+.active-selection {
+    border-color: #0d6efd !important;
+    background-color: #eff6ff;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.08);
+}
+
+.border-dashed {
+    border: 1px dashed #cbd5e1 !important;
+}
+
+.form-select, .form-control {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.9rem;
+    border-color: #e2e8f0 !important;
+}
+
+.form-select:focus, .form-control:focus {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15) !important;
+}
+
+/* ==========================================
+   5. COMPONENTES EXTRA Y ANIMACIONES
+   ========================================== */
+.badge {
+    padding: 0.6em 1em !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+}
+
+footer {
+    background-color: var(--color-oscuro) !important;
+    color: #a0aec0 !important;
+    font-size: 0.85rem;
+    letter-spacing: 0.2px;
+}
+
+/* Animación de pulso para el logo de la cápsula */
+@keyframes pulseIcon {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); text-shadow: 0 0 10px rgba(13, 202, 240, 0.5); }
+    100% { transform: scale(1); }
+}
+
+/* Ajustes de responsividad */
+@media (max-width: 768px) {
+    .carousel-item img {
+        height: 320px !important;
+    }
+    .carousel-caption h3 {
+        font-size: 1.5rem;
+    }
+    .navbar-nav {
+        padding: 1rem 0;
+    }
+    .nav-item {
+        width: 100%;
+        text-align: center;
+        margin: 0.2rem 0;
+    }
+}

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros - Grupo Tamsac</title>
+
+    <link rel="icon" href="../iconos/personita.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --azul-primario: #0d6efd;
+            --cian-info:     #0dcaf0;
+            --verde-exito:   #198754;
+            --oscuro:        #1a1d23;
+            --gris-suave:    #f4f7fb;
+            --gris-texto:    #5a6474;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--gris-suave);
+            color: #333;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar { background-color: var(--oscuro) !important; }
+        .navbar-brand { font-family: 'Nunito', sans-serif; font-weight: 800; letter-spacing: -0.3px; }
+        .navbar-nav .nav-link { color: rgba(255,255,255,.75) !important; font-weight: 600; transition: color .2s; }
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active { color: var(--cian-info) !important; }
+
+        /* ── HERO BANNER ── */
+        .hero-nosotros {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a4dbf 50%, #0dcaf0 100%);
+            padding: 100px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-nosotros::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.06);
+        }
+        .hero-nosotros::after {
+            content: '';
+            position: absolute;
+            bottom: -80px; left: -80px;
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.05);
+        }
+        .hero-nosotros h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+        .hero-nosotros p { color: rgba(255,255,255,.85); font-size: 1.15rem; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,.18);
+            color: #fff;
+            font-size: .8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: .4rem 1.1rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,.3);
+            margin-bottom: 1.2rem;
+        }
+
+        /* ── SECCIÓN MISIÓN / VISIÓN ── */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        .section-label {
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--azul-primario);
+        }
+
+        .mv-card {
+            border: none;
+            border-radius: 16px;
+            padding: 2.2rem;
+            height: 100%;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .mv-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,.1) !important;
+        }
+        .mv-card .icon-wrap {
+            width: 60px; height: 60px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* ── CHECKLIST ── */
+        .check-list { list-style: none; padding: 0; }
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: .7rem;
+            padding: .55rem 0;
+            font-size: .97rem;
+            color: var(--gris-texto);
+            border-bottom: 1px solid #e9ecef;
+        }
+        .check-list li:last-child { border-bottom: none; }
+        .check-list li i { color: var(--verde-exito); font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+
+        /* ── ESTADÍSTICAS ── */
+        .stats-section {
+            background: linear-gradient(135deg, #0a4dbf, #0d6efd);
+            padding: 70px 0;
+        }
+        .stat-item { text-align: center; color: #fff; }
+        .stat-number {
+            font-family: 'Nunito', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--cian-info);
+        }
+        .stat-label { font-size: .92rem; color: rgba(255,255,255,.8); margin-top: .4rem; }
+        .stat-divider {
+            width: 1px;
+            background: rgba(255,255,255,.2);
+            height: 70px;
+            margin: auto;
+        }
+
+        /* ── VALORES ── */
+        .valor-card {
+            border: none;
+            border-radius: 14px;
+            background: #fff;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            height: 100%;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .valor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(13,110,253,.12) !important;
+        }
+        .valor-icon {
+            font-size: 2.2rem;
+            margin-bottom: .9rem;
+        }
+        .valor-card h5 { font-weight: 800; font-size: 1rem; color: #1a1d23; }
+        .valor-card p { font-size: .88rem; color: var(--gris-texto); margin: 0; }
+
+        /* ── EQUIPO ── */
+        .team-card {
+            border: none;
+            border-radius: 14px;
+            background: #fff;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 1.8rem;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,.09) !important;
+        }
+        .team-avatar {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 1.3rem;
+        }
+        .team-card h5 { font-weight: 800; font-size: 1rem; margin-bottom: .2rem; }
+        .team-card span { font-size: .82rem; color: var(--azul-primario); font-weight: 700; }
+        .team-card p { font-size: .84rem; color: var(--gris-texto); margin: .6rem 1rem 0; }
+
+        /* ── TIMELINE ── */
+        .timeline { position: relative; padding-left: 2rem; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 9px; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #0d6efd, #0dcaf0);
+        }
+        .tl-item { position: relative; margin-bottom: 2rem; }
+        .tl-dot {
+            position: absolute;
+            left: -2rem;
+            top: 4px;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background: var(--azul-primario);
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px var(--azul-primario);
+        }
+        .tl-year { font-size: .78rem; font-weight: 700; color: var(--azul-primario); text-transform: uppercase; letter-spacing: 1px; }
+        .tl-item h6 { font-weight: 800; margin: .2rem 0 .2rem; font-size: .97rem; }
+        .tl-item p { font-size: .86rem; color: var(--gris-texto); margin: 0; }
+
+        /* ── CTA FOOTER ── */
+        .cta-section {
+            background: #fff;
+            border-top: 1px solid #e9ecef;
+            padding: 70px 0;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background-color: var(--oscuro) !important;
+            color: #a0aec0 !important;
+            font-size: .85rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .hero-nosotros h1 { font-size: 2rem; }
+            .stat-divider { display: none; }
+            .stat-number { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" href="../index.html">
+                <img src="../iconos/tamsac_logo.png" alt="Grupo Tamsac" style="height:32px;width:32px;object-fit:contain;border-radius:50%;margin-right:8px;"> Grupo Tamsac
+            </a>
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pedidos.html">Pedidos</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Sobre Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contáctanos</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-outline-info btn-sm px-3 rounded-pill" href="registro.html">
+                            <i class="bi bi-person-circle me-1"></i> Iniciar Sesión
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-nosotros">
+        <div class="container text-center position-relative" style="z-index:1">
+            <span class="hero-badge"><i class="bi bi-award me-1"></i> Desde 2010 en el sector farmacéutico</span>
+            <h1>Somos Grupo Tamsac</h1>
+            <p class="mx-auto mt-2" style="max-width:620px;">
+                Líderes en distribución farmacéutica mayorista, garantizando la cadena de frío,
+                la trazabilidad y los más altos estándares de calidad en cada entrega.
+            </p>
+            <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+                <a href="contacto.html" class="btn btn-light fw-bold px-4 rounded-pill">
+                    <i class="bi bi-envelope me-1"></i> Contáctanos
+                </a>
+                <a href="pedidos.html" class="btn btn-outline-light fw-bold px-4 rounded-pill">
+                    <i class="bi bi-cart me-1"></i> Ver Pedidos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISIÓN Y VISIÓN -->
+    <section class="py-5 bg-white">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <p class="section-label">Quiénes somos</p>
+                <h2 class="section-title">Nuestra Misión &amp; Visión</h2>
+                <p class="text-muted mx-auto" style="max-width:600px;">
+                    Cada decisión que tomamos está guiada por un propósito claro: mejorar el acceso a medicamentos de calidad.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Misión -->
+                <div class="col-md-4">
+                    <div class="mv-card shadow-sm bg-primary bg-opacity-10">
+                        <div class="icon-wrap bg-primary bg-opacity-25 text-primary">
+                            <i class="bi bi-bullseye"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2" style="color:#0a4dbf">Misión</h4>
+                        <p class="text-muted mb-3" style="font-size:.93rem;">
+                            Distribuir medicamentos y productos farmacéuticos con total seguridad,
+                            cumpliendo los más exigentes estándares internacionales de Buenas Prácticas
+                            de Almacenamiento y Distribución (BPA / BPD).
+                        </p>
+                        <ul class="check-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Certificación BPA internacional</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cadena de frío garantizada 24/7</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Trazabilidad total de cada lote</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Visión -->
+                <div class="col-md-4">
+                    <div class="mv-card shadow-sm bg-success bg-opacity-10">
+                        <div class="icon-wrap bg-success bg-opacity-25 text-success">
+                            <i class="bi bi-eye"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2" style="color:#146c43">Visión</h4>
+                        <p class="text-muted mb-3" style="font-size:.93rem;">
+                            Ser la red de distribución farmacéutica mayorista más confiable de Latinoamérica
+                            para el año 2030, expandiendo nuestra presencia a 10 países con una logística
+                            100% digitalizada.
+                        </p>
+                        <ul class="check-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Expansión a 10 países al 2030</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Logística 100% digitalizada</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Referente regional en BPA</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Historia -->
+                <div class="col-md-4">
+                    <div class="mv-card shadow-sm" style="background:#f8f9ff;">
+                        <div class="icon-wrap bg-info bg-opacity-25 text-info">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3 text-dark">Nuestra Historia</h4>
+                        <div class="timeline">
+                            <div class="tl-item">
+                                <div class="tl-dot"></div>
+                                <p class="tl-year">2010</p>
+                                <h6>Fundación</h6>
+                                <p>Iniciamos operaciones en Lima con 5 laboratorios aliados.</p>
+                            </div>
+                            <div class="tl-item">
+                                <div class="tl-dot"></div>
+                                <p class="tl-year">2015</p>
+                                <h6>Certificación BPA</h6>
+                                <p>Obtenemos nuestra primera certificación internacional.</p>
+                            </div>
+                            <div class="tl-item">
+                                <div class="tl-dot"></div>
+                                <p class="tl-year">2020</p>
+                                <h6>Expansión Nacional</h6>
+                                <p>Llegamos a las 25 regiones del Perú con logística propia.</p>
+                            </div>
+                            <div class="tl-item">
+                                <div class="tl-dot"></div>
+                                <p class="tl-year">2025</p>
+                                <h6>+200 Laboratorios</h6>
+                                <p>Consolidamos la red más amplia de alianzas del sector.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row align-items-center text-center g-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">+200</div>
+                        <div class="stat-label">Laboratorios Aliados</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Años de Experiencia</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">25</div>
+                        <div class="stat-label">Regiones Cubiertas</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">Entregas a Tiempo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALORES -->
+    <section class="py-5">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <p class="section-label">Lo que nos define</p>
+                <h2 class="section-title">Nuestros Valores</h2>
+                <p class="text-muted mx-auto" style="max-width:560px;">
+                    Los principios que guían cada proceso, cada entrega y cada relación con nuestros clientes.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="valor-card shadow-sm">
+                        <div class="valor-icon text-primary"><i class="bi bi-shield-check"></i></div>
+                        <h5>Seguridad</h5>
+                        <p>Protocolos rigurosos en cada etapa del proceso.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="valor-card shadow-sm">
+                        <div class="valor-icon text-success"><i class="bi bi-patch-check"></i></div>
+                        <h5>Calidad</h5>
+                        <p>Estándares internacionales sin excepción.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="valor-card shadow-sm">
+                        <div class="valor-icon text-info"><i class="bi bi-lightning-charge"></i></div>
+                        <h5>Eficiencia</h5>
+                        <p>Entregas ágiles con logística optimizada.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="valor-card shadow-sm">
+                        <div class="valor-icon text-warning"><i class="bi bi-people"></i></div>
+                        <h5>Compromiso</h5>
+                        <p>Con la salud de cada comunidad que servimos.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="valor-card shadow-sm">
+                        <div class="valor-icon text-danger"><i class="bi bi-heart-pulse"></i></div>
+                        <h5>Vocación</h5>
+                        <p>Pasión por mejorar el acceso a medicamentos.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="valor-card shadow-sm">
+                        <div class="valor-icon" style="color:#6f42c1"><i class="bi bi-graph-up-arrow"></i></div>
+                        <h5>Innovación</h5>
+                        <p>Tecnología al servicio de la distribución.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section class="py-5 bg-white">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <p class="section-label">Las personas detrás</p>
+                <h2 class="section-title">Nuestro Equipo Directivo</h2>
+                <p class="text-muted mx-auto" style="max-width:560px;">
+                    Profesionales especializados comprometidos con la excelencia farmacéutica.
+                </p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="team-card shadow-sm">
+                        <div class="team-avatar"><i class="bi bi-person-fill"></i></div>
+                        <h5>Dr. Carlos Mendoza</h5>
+                        <span>Director General</span>
+                        <p>20 años liderando operaciones farmacéuticas a nivel nacional.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="team-card shadow-sm">
+                        <div class="team-avatar" style="background: linear-gradient(135deg,#198754,#20c997)">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <h5>Dra. Sofía Paredes</h5>
+                        <span>Directora de Calidad</span>
+                        <p>Especialista en BPA/BPD y normativa DIGEMID.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="team-card shadow-sm">
+                        <div class="team-avatar" style="background: linear-gradient(135deg,#0dcaf0,#0d6efd)">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <h5>Ing. Marco Torres</h5>
+                        <span>Jefe de Logística</span>
+                        <p>Experto en cadena de frío y distribución de última milla.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="team-card shadow-sm">
+                        <div class="team-avatar" style="background: linear-gradient(135deg,#ffc107,#fd7e14)">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <h5>Lic. Ana Rojas</h5>
+                        <span>Gerenta Comercial</span>
+                        <p>Gestiona la red de +200 laboratorios y clientes aliados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <i class="bi bi-hospital-fill fs-1 text-primary mb-3 d-block"></i>
+                    <h2 class="section-title mb-3">¿Listo para trabajar con nosotros?</h2>
+                    <p class="text-muted mb-4">
+                        Únete a la red de clínicas, hospitales y farmacias que confían en Grupo Tamsac para su abastecimiento mensual.
+                    </p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <a href="contacto.html" class="btn btn-primary fw-bold px-4 rounded-pill">
+                            <i class="bi bi-envelope me-1"></i> Contáctanos ahora
+                        </a>
+                        <a href="pedidos.html" class="btn btn-outline-primary fw-bold px-4 rounded-pill">
+                            <i class="bi bi-cart me-1"></i> Realizar Pedido
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 border-top border-secondary">
+        <div class="container">
+            <p class="mb-1">
+                <img src="../iconos/tamsac_logo.png" alt="Grupo Tamsac" style="height:20px;width:20px;object-fit:contain;border-radius:50%;margin-right:4px;"> <strong class="text-white">Grupo Tamsac</strong>
+            </p>
+            <p class="mb-0 small">&copy; 2026 Grupo Tamsac S.A. — Distribución corporativa exclusiva.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/chatbot.js"></script>
+
+</body>
+</html>
